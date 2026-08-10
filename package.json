@@ -1,0 +1,28 @@
+{
+  "name": "budget-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Budget Tracker monorepo — Web, Mobile, and Backend",
+  "workspaces": [
+    "backend",
+    "webApp",
+    "mobileApp",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,web,mobile -c blue,green,yellow \"npm run dev -w backend\" \"npm run dev -w webApp\" \"npm run dev -w mobileApp\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:web": "npm run dev -w webApp",
+    "dev:mobile": "npm run dev -w mobileApp",
+    "build": "npm run build -w shared && npm run build -w backend && npm run build -w webApp",
+    "lint": "npm run lint -w backend && npm run lint -w webApp && npm run lint -w mobileApp",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w webApp && npm run typecheck -w mobileApp"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
