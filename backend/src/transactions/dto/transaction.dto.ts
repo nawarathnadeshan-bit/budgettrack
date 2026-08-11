@@ -9,6 +9,10 @@ import {
 import { TransactionType } from '@budget-tracker/shared';
 
 export class CreateTransactionDto {
+  @IsOptional()
+  @IsString()
+  accountId?: string;
+
   @IsNumber()
   @Min(0)
   amount!: number;
@@ -30,6 +34,10 @@ export class CreateTransactionDto {
 }
 
 export class UpdateTransactionDto {
+  @IsOptional()
+  @IsString()
+  accountId?: string;
+
   @IsOptional()
   @IsNumber()
   @Min(0)

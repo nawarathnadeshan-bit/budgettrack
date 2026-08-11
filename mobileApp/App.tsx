@@ -10,8 +10,10 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { AIInsights, Transaction } from '@budget-tracker/shared';
-import { fetchAIInsights, fetchTransactions } from './lib/api';
+import { AIInsights, Transaction, BudgetSummary } from '@budget-tracker/shared';
+import { fetchAIInsights, fetchTransactions, fetchBudgetSummary } from './lib/api';
+import BudgetDashboard from './components/BudgetDashboard';
+import TransactionForm from './components/TransactionForm';
 
 function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('en-US', {
@@ -23,6 +25,7 @@ function formatCurrency(amount: number): string {
 export default function HomeScreen() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [insights, setInsights] = useState<AIInsights | null>(null);
+  const [budgetSummary, setBudgetSummary] = useState<BudgetSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -30,12 +33,14 @@ export default function HomeScreen() {
   const loadData = useCallback(async () => {
     try {
       setError(null);
-      const [txns, aiData] = await Promise.all([
+      const [txns, aiData, summary] = await Promise.all([
         fetchTransactions(),
         fetchAIInsights(),
+        fetchBudgetSummary(),
       ]);
       setTransactions(txns);
       setInsights(aiData);
+      setBudgetSummary(summary);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load data');
     } finally {
@@ -79,6 +84,9 @@ export default function HomeScreen() {
             <Text style={styles.errorText}>{error}</Text>
           </View>
         )}
+
+        <BudgetDashboard summary={budgetSummary} onRefresh={loadData} />
+        <TransactionForm onRefresh={loadData} />
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Transactions</Text>

@@ -6,6 +6,9 @@ export type TransactionDocument = HydratedDocument<Transaction>;
 
 @Schema({ timestamps: true })
 export class Transaction {
+  @Prop({ required: false })
+  accountId?: string;
+
   @Prop({ required: true })
   amount!: number;
 

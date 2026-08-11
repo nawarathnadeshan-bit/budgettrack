@@ -4,19 +4,52 @@ import { createTheme } from '@mui/material/styles';
 
 export const theme = createTheme({
   palette: {
-    mode: 'light',
+    mode: 'dark',
     primary: {
-      main: '#1976d2',
+      main: '#b388ff', // Purple accent
     },
     secondary: {
-      main: '#9c27b0',
+      main: '#00e676', // Green accent
     },
     background: {
-      default: '#f5f5f5',
+      default: '#13131a', // Very dark background
+      paper: '#1c1c24', // Slightly lighter for cards
+    },
+    text: {
+      primary: '#ffffff',
+      secondary: '#8f8f9d',
     },
   },
   typography: {
-    fontFamily: 'Roboto, Arial, sans-serif',
+    fontFamily: 'Inter, Roboto, Arial, sans-serif',
+    h4: {
+      fontWeight: 600,
+    },
+    h6: {
+      fontWeight: 600,
+    },
+  },
+  shape: {
+    borderRadius: 16,
+  },
+  components: {
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none',
+          boxShadow: 'none',
+          border: '1px solid #2d2d3a',
+        },
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: 'none',
+          borderRadius: 8,
+        },
+      },
+    },
   },
 });
 

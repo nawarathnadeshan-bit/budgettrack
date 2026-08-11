@@ -3,6 +3,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { TransactionsModule } from './transactions/transactions.module';
 import { BudgetPredictionModule } from './budget-prediction/budget-prediction.module';
+import { BudgetModule } from './budget/budget.module';
+import { AccountsModule } from './accounts/accounts.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { BudgetPredictionModule } from './budget-prediction/budget-prediction.mo
     }),
     TransactionsModule,
     BudgetPredictionModule,
+    BudgetModule,
+    AccountsModule,
   ],
 })
 export class AppModule {}
