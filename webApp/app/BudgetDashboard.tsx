@@ -101,7 +101,7 @@ export default function BudgetDashboard({ initialSummary }: { initialSummary: Bu
         </Grid>
       )}
 
-      <Grid container spacing={3}>
+      <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid size={{ xs: 12, md: 8 }}>
           {initialSummary && (
             <Card sx={{ borderRadius: 4, height: '100%' }}>

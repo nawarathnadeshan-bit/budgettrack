@@ -2,18 +2,12 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Container from '@mui/material/Container';
-import Divider from '@mui/material/Divider';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid2';
-import InsightsIcon from '@mui/icons-material/Insights';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
-import { AIInsights, Transaction, BudgetSummary } from '@budget-tracker/shared';
-import { fetchAIInsights, fetchTransactions, fetchBudgetSummary } from '@/lib/api';
+import { Transaction, BudgetSummary } from '@budget-tracker/shared';
+import { fetchTransactions, fetchBudgetSummary } from '@/lib/api';
 import BudgetDashboard from './BudgetDashboard';
 
 function formatCurrency(amount: number): string {
@@ -67,67 +61,9 @@ function TransactionList({ transactions }: { transactions: Transaction[] }) {
   );
 }
 
-function AIInsightsCard({ insights }: { insights: AIInsights }) {
-  return (
-    <Card sx={{ mt: 3, borderRadius: 4, height: '100%' }}>
-      <CardContent sx={{ p: 3 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-          <InsightsIcon sx={{ color: '#b388ff' }} />
-          <Typography variant="h6">AI Budget Insights</Typography>
-        </Box>
-
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3 }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="body2" color="text.secondary">
-              Predicted Spending
-            </Typography>
-            <Typography variant="body1" sx={{ fontWeight: 600 }}>
-              {formatCurrency(insights.predictedSpending)}
-            </Typography>
-          </Box>
-          <Divider sx={{ borderColor: '#2d2d3a' }} />
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="body2" color="text.secondary">
-              Recommended Budget
-            </Typography>
-            <Typography variant="body1" sx={{ fontWeight: 600 }}>
-              {formatCurrency(insights.recommendedBudget)}
-            </Typography>
-          </Box>
-          <Divider sx={{ borderColor: '#2d2d3a' }} />
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="body2" color="text.secondary">
-              Confidence
-            </Typography>
-            <Typography variant="body1" sx={{ fontWeight: 600, color: '#00e676' }}>
-              {(insights.confidence * 100).toFixed(0)}%
-            </Typography>
-          </Box>
-        </Box>
-
-        <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-          Recommendations
-        </Typography>
-        <List dense disablePadding>
-          {insights.insights.map((insight, index) => (
-            <ListItem key={index} sx={{ px: 0, py: 0.5 }}>
-              <ListItemText 
-                primary={`• ${insight}`} 
-                primaryTypographyProps={{ variant: 'body2', color: 'text.secondary' }}
-              />
-            </ListItem>
-          ))}
-        </List>
-      </CardContent>
-    </Card>
-  );
-}
-
 export default async function DashboardPage() {
   let transactions: Transaction[] = [];
   let transactionsError: string | null = null;
-  let insights: AIInsights | null = null;
-  let insightsError: string | null = null;
   let budgetSummary: BudgetSummary | null = null;
   let budgetError: string | null = null;
 
@@ -136,13 +72,6 @@ export default async function DashboardPage() {
   } catch (error) {
     transactionsError =
       error instanceof Error ? error.message : 'Failed to load transactions';
-  }
-
-  try {
-    insights = await fetchAIInsights();
-  } catch (error) {
-    insightsError =
-      error instanceof Error ? error.message : 'Failed to load AI insights';
   }
 
   try {
@@ -172,7 +101,7 @@ export default async function DashboardPage() {
         <BudgetDashboard initialSummary={budgetSummary} />
       )}
 
-      <Grid container spacing={3} sx={{ mt: 1 }}>
+      <Grid container spacing={3} sx={{ mt: 4 }}>
         <Grid size={{ xs: 12, md: 8 }}>
           <Card sx={{ borderRadius: 4, height: '100%' }}>
             <CardContent sx={{ p: 3 }}>
@@ -191,18 +120,6 @@ export default async function DashboardPage() {
               )}
             </CardContent>
           </Card>
-        </Grid>
-        
-        <Grid size={{ xs: 12, md: 4 }}>
-          {insightsError ? (
-            <Card sx={{ borderRadius: 4 }}>
-              <CardContent>
-                <Typography color="error">{insightsError}</Typography>
-              </CardContent>
-            </Card>
-          ) : insights ? (
-            <AIInsightsCard insights={insights} />
-          ) : null}
         </Grid>
       </Grid>
     </Container>
