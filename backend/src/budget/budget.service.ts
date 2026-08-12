@@ -80,7 +80,7 @@ export class BudgetService {
       accounts: accounts.map(a => ({
         id: a._id.toString(),
         name: a.name,
-        type: a.type as any,
+        type: a.type,
         balance: a.balance
       })),
       netWorth

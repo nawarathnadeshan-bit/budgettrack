@@ -160,7 +160,7 @@ export default async function DashboardPage() {
             Dashboard
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Welcome back! Here's your financial overview.
+            Welcome back! Here&apos;s your financial overview.
           </Typography>
         </Box>
         <Avatar sx={{ bgcolor: '#b388ff' }}>U</Avatar>
